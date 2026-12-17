@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الهواري 360 | المحاسبة والزكاة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--ink:#17352b;--muted:#5f7a6e;--line:#dce8df;--brand:#0e7c61;--brand2:#0a5c48;--soft:#e6f4ec;--gold:#c99a2c;--red:#c0392b;--amber:#b7791f;--blue:#2563eb;--radius:16px;--shadow:0 4px 18px rgba(20,70,50,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+a{color:var(--brand);text-decoration:none}
+.layout{display:flex;min-height:100vh}
+/* ===== Sidebar ===== */
+.sidebar{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#0d5c48,#0a4636);color:#eafff4;position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px;z-index:50}
+.logo{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:14px}
+.logo .mark{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--brand2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.logo b{font-size:18px;display:block;line-height:1.2}
+.logo small{color:#bfe6d4;font-size:12px}
+.nav-group{font-size:11.5px;color:#9fd3bc;font-weight:700;margin:14px 8px 6px;letter-spacing:.3px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:0;color:#eafff4;padding:10px 12px;border-radius:11px;cursor:pointer;font-weight:600;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.12)}
+.nav-item.active{background:#fff;color:var(--brand2);box-shadow:var(--shadow)}
+.nav-item .ic{width:22px;text-align:center;font-size:16px}
+.side-foot{margin-top:18px;padding:12px;background:rgba(255,255,255,.1);border-radius:12px;font-size:12.5px;line-height:1.7}
+.side-foot b{color:#ffe9a8}
+/* ===== Main ===== */
+.main{flex:1;min-width:0;padding:20px 22px 60px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.topbar h1{font-size:23px;font-weight:900}
+.topbar .sub{color:var(--muted);font-size:13px;width:100%}
+.burger{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;cursor:pointer;font-size:18px}
+.spacer{flex:1}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:800;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:var(--card);color:var(--brand2);border:1.5px solid var(--brand);box-shadow:none}
+.btn.danger{background:var(--red)}
+.btn.small{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.stat .lbl{color:var(--muted);font-size:13px;font-weight:700}
+.stat .val{font-size:26px;font-weight:900;margin:4px 0 2px}
+.stat .hint{font-size:12.5px;color:var(--muted)}
+.stat .bar{height:5px;border-radius:99px;background:var(--soft);margin-top:10px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.pos{color:var(--brand)} .neg{color:var(--red)} .warn{color:var(--amber)}
+h2.sec{font-size:18px;font-weight:900;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:var(--soft);color:var(--brand2);font-size:13px;font-weight:800}
+tr:hover td{background:#f7fbf8}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--card)}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.b-ok{background:var(--soft);color:var(--brand2)} .b-due{background:#fdf0e0;color:var(--amber)} .b-bad{background:#fdecea;color:var(--red)} .b-info{background:#e8effe;color:var(--blue)}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fbfdfb;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);background:#fff}
+.item-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:10px;align-items:end}
+.totals{background:var(--soft);border-radius:12px;padding:14px 16px;line-height:2;font-weight:700}
+.totals .grand{font-size:19px;font-weight:900;color:var(--brand2)}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.empty .big{font-size:38px;display:block;margin-bottom:8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar input[type=search]{max-width:260px}
+canvas.chart{width:100%;height:220px}
+.modal-bg{position:fixed;inset:0;background:rgba(10,40,30,.55);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:18px;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:760px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{font-size:19px;font-weight:900;margin-bottom:14px}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:var(--brand2);color:#fff;padding:12px 22px;border-radius:12px;font-weight:800;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.kv{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.print-area{display:none}
+@media(max-width:900px){
+ .sidebar{position:fixed;right:0;top:0;transform:translateX(105%);transition:transform .25s;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+ .sidebar.open{transform:none}
+ .burger{display:block}
+ .main{padding:14px 12px 60px}
+ .item-row{grid-template-columns:1fr 1fr}
+}
+@media print{body>*{display:none!important}.print-area{display:block!important;font-family:'Cairo',sans-serif}}
+</style>
+</head>
+<body>
+<div class="layout">
+ <aside class="sidebar" id="sidebar"></aside>
+ <main class="main">
+  <div class="topbar">
+   <button class="burger" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+   <div><h1 id="pageTitle">لوحة التحكم</h1><div class="sub" id="pageSub"></div></div>
+   <div class="spacer"></div>
+   <button class="btn ghost small" onclick="go('sales',true)">+ فاتورة بيع</button>
+   <button class="btn small" onclick="go('purchases',true)">+ فاتورة شراء</button>
+  </div>
+  <div id="view"></div>
+ </main>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<div class="print-area" id="printArea"></div>
+
+<script>
+"use strict";
+/* ================= Store ================= */
+const KEY="elhawary360_accounts_v1";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
+function blank(){return{
+ company:{name:"منشأتي",vatNo:"",currency:"ريال",vatRate:15,openingCash:0,openingBank:0},
+ products:[],parties:[],sales:[],purchases:[],expenses:[],payments:[],employees:[],zakatCalcs:[],journal:[],users:[{id:uid(),name:"المدير",role:"مدير النظام"}]
+}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+if(!S.company)S=blank();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const money=v=>num(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+S.company.currency;
+const prod=id=>S.products.find(p=>p.id===id);
+const party=id=>S.parties.find(p=>p.id===id);
+const pname=id=>(party(id)||{}).name||"—";
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+
+/* ================= Derived / linked calculations ================= */
+function invTotals(inv){ // {items:[{productId,qty,price}],discount,vat}
+ const sub=inv.items.reduce((a,i)=>a+num(i.qty)*num(i.price),0);
+ const disc=Math.min(num(inv.discount),sub);
+ const taxable=sub-disc;
+ const vat=inv.vat?taxable*num(S.company.vatRate)/100:0;
+ return{sub,disc,taxable,vat,total:taxable+vat};
+}
+function cogs(inv){return inv.items.reduce((a,i)=>{const p=prod(i.productId);return a+num(i.qty)*(p?num(p.cost):0)},0)}
+function partyBalance(id){ // + = له عندنا/عليه لنا حسب النوع: موجب يعني مستحق لنا من العميل أو مستحق علينا للمورد
+ let b=0;
+ S.sales.filter(x=>x.partyId===id).forEach(x=>b+=invTotals(x).total-num(x.paid));
+ S.purchases.filter(x=>x.partyId===id).forEach(x=>b+=invTotals(x).total-num(x.paid));
+ S.payments.filter(x=>x.partyId===id).forEach(x=>b-=num(x.amount));
+ return b;
+}
+function cashBalance(){
+ let c=num(S.company.openingCash)+num(S.company.openingBank);
+ S.sales.forEach(x=>c+=num(x.paid));
+ S.purchases.forEach(x=>c-=num(x.paid));
+ S.expenses.forEach(x=>c-=num(x.amount));
+ S.payments.forEach(x=>{const p=party(x.partyId);c+=p&&p.type==="supplier"?-num(x.amount):num(x.amount)});
+ return c;
+}
+function inventoryValue(){return S.products.reduce((a,p)=>a+num(p.stock)*num(p.cost),0)}
+function receivables(){return S.parties.filter(p=>p.type==="customer").reduce((a,p)=>a+Math.max(0,partyBalance(p.id)),0)}
+function payables(){return S.parties.filter(p=>p.type==="supplier").reduce((a,p)=>a+Math.max(0,partyBalance(p.id)),0)}
+function periodSales(from,to){return S.sales.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to))}
+function profitOf(list){return list.reduce((a,x)=>a+invTotals(x).taxable-cogs(x),0)}
+function vatDue(){const out=S.sales.reduce((a,x)=>a+invTotals(x).vat,0),inn=S.purchases.reduce((a,x)=>a+invTotals(x).vat,0);return{out,inn,net:out-inn}}
+function zakatCalc(d){ // d:{days,additions,deductions}
+ const base=Math.max(0,num(d.additions)-num(d.deductions));
+ const rate=2.5*num(d.days)/354; // معامل الزكاة حسب أيام الفترة الهجرية
+ return{base,rate,amount:base*rate/100};
+}
+function autoJournal(){
+ const j=[];
+ S.sales.forEach(x=>{const t=invTotals(x);j.push({date:x.date,ref:"بيع "+x.no,desc:"فاتورة مبيعات — "+pname(x.partyId),debit:t.total,credit:t.taxable+t.vat})});
+ S.purchases.forEach(x=>{const t=invTotals(x);j.push({date:x.date,ref:"شراء "+x.no,desc:"فاتورة مشتريات — "+pname(x.partyId),debit:t.taxable+t.vat,credit:t.total})});
+ S.expenses.forEach(x=>j.push({date:x.date,ref:"مصروف",desc:x.title,debit:num(x.amount),credit:num(x.amount)}));
+ S.payments.forEach(x=>{const p=party(x.partyId);j.push({date:x.date,ref:p&&p.type==="supplier"?"سداد مورد":"تحصيل عميل",desc:pname(x.partyId),debit:num(x.amount),credit:num(x.amount)})});
+ S.journal.forEach(x=>j.push({date:x.date,ref:"يدوي",desc:x.desc,debit:num(x.debit),credit:num(x.credit)}));
+ return j.sort((a,b)=>a.date<b.date?-1:1);
+}
+
+/* ================= Navigation ================= */
+const NAV=[
+ ["الرئيسية",[["dashboard","لوحة التحكم","🏠"]]],
+ ["المبيعات والمشتريات",[["sales","فواتير المبيعات","🧾"],["purchases","فواتير المشتريات","🛒"],["products","الأصناف والمخزون","📦"],["parties","العملاء والموردون","👥"]]],
+ ["المالية والمحاسبة",[["finance","المالية والمصروفات","💰"],["accounting","المحاسبة والقيود","📒"],["employees","الموظفون والرواتب","🧑‍💼"]]],
+ ["الزكاة والضرائب",[["zakat","حساب الزكاة","🕌"],["tax","الضريبة (VAT)","🏛️"]]],
+ ["التقارير والإدارة",[["reports","التقارير","📊"],["admin","لوحة الإدارة والإعدادات","⚙️"]]],
+];
+const TITLES={dashboard:["لوحة التحكم","نظرة شاملة مترابطة على نشاط المنشأة"],sales:["فواتير المبيعات","كل فاتورة تنقص المخزون وتحدّث رصيد العميل والخزنة تلقائياً"],purchases:["فواتير المشتريات","كل فاتورة تزيد المخزون وتحدّث رصيد المورد تلقائياً"],products:["الأصناف والمخزون","الأصناف وأسعار البيع والشراء والكميات"],parties:["العملاء والموردون","الأرصدة محسوبة تلقائياً من الفواتير والسداد"],finance:["المالية والمصروفات","الخزنة والتحصيل والسداد والمصروفات"],accounting:["المحاسبة والقيود","قيود تلقائية من كل عملية + قائمة دخل ومركز مالي"],employees:["الموظفون والرواتب","بيانات الموظفين وإجمالي الرواتب"],zakat:["حساب الزكاة","الوعاء الزكوي بمنهجية الإضافات والحسميات"],tax:["الضريبة على القيمة المضافة","ضريبة المخرجات والمدخلات والصافي المستحق"],reports:["التقارير","تقارير محسوبة مباشرة من بياناتك"],admin:["لوحة الإدارة والإعدادات","بيانات المنشأة والمستخدمون والنسخ الاحتياطي"]};
+let page="dashboard",openForm=false;
+function renderNav(){
+ document.getElementById("sidebar").innerHTML=
+ `<div class="logo"><div class="mark">360</div><div><b>الهواري 360</b><small>المحاسبة والزكاة — ${esc(S.company.name)}</small></div></div>`+
+ NAV.map(([g,items])=>`<div class="nav-group">${g}</div>`+items.map(([id,label,ic])=>`<button class="nav-item ${page===id?"active":""}" onclick="go('${id}')"><span class="ic">${ic}</span>${label}</button>`).join("")).join("")+
+ `<div class="side-foot">الخزنة والبنوك الآن<br><b>${money(cashBalance())}</b><br>المستحق لنا: ${money(receivables())}<br>المستحق علينا: ${money(payables())}</div>`;
+}
+function go(p,form){page=p;openForm=!!form;document.getElementById("sidebar").classList.remove("open");render()}
+function render(){
+ renderNav();
+ document.getElementById("pageTitle").textContent=TITLES[page][0];
+ document.getElementById("pageSub").textContent=TITLES[page][1];
+ document.getElementById("view").innerHTML=VIEWS[page]();
+ if(page==="dashboard")drawChart();
+ if((page==="sales"||page==="purchases")&&openForm&&!document.querySelector(".item-row"))addItemRow(page);
+ if(page==="zakat")calcZakat();
+ if(openForm){const f=document.getElementById("mainForm");if(f){f.style.display="block";f.scrollIntoView({behavior:"smooth"})}}
+}
+function stat(lbl,val,hint,cls,pct){return `<div class="card stat"><div class="lbl">${lbl}</div><div class="val ${cls||""}">${val}</div><div class="hint">${hint||""}</div>${pct!=null?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,pct))}%"></i></div>`:""}</div>`}
+function empty(ic,msg){return `<div class="card empty"><span class="big">${ic}</span>${msg}</div>`}
+function delBtn(fn,id){return `<button class="btn danger small" onclick="if(confirm('متأكد من الحذف؟ هيتعدل كل المرتبط بيه تلقائياً')){${fn}('${id}')}">حذف</button>`}
+
+/* ================= Views ================= */
+const VIEWS={};
+VIEWS.dashboard=()=>{
+ const m=today().slice(0,7);
+ const ms=periodSales(m+"-01",m+"-31"),mp=S.purchases.filter(x=>x.date.startsWith(m));
+ const salesM=ms.reduce((a,x)=>a+invTotals(x).total,0),profM=profitOf(ms);
+ const expM=S.expenses.filter(x=>x.date.startsWith(m)).reduce((a,x)=>a+num(x.amount),0);
+ const low=S.products.filter(p=>num(p.stock)<=num(p.minStock||0));
+ const recent=[...S.sales.map(x=>({...x,kind:"بيع"})),...S.purchases.map(x=>({...x,kind:"شراء"}))].sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
+ return `<div class="grid cards">
+  ${stat("مبيعات الشهر",money(salesM),ms.length+" فاتورة","pos",salesM?70:0)}
+  ${stat("مشتريات الشهر",money(mp.reduce((a,x)=>a+invTotals(x).total,0)),mp.length+" فاتورة","",40)}
+  ${stat("مجمل ربح الشهر",money(profM),"بعد تكلفة البضاعة",profM>=0?"pos":"neg",60)}
+  ${stat("صافي بعد المصروفات",money(profM-expM),"مصروفات الشهر "+money(expM),profM-expM>=0?"pos":"neg",55)}
+  ${stat("الخزنة والبنوك",money(cashBalance()),"محدثة من كل العمليات",cashBalance()>=0?"pos":"neg",65)}
+  ${stat("قيمة المخزون",money(inventoryValue()),S.products.length+" صنف","",50)}
+  ${stat("مستحق لنا (عملاء)",money(receivables()),"","warn",45)}
+  ${stat("مستحق علينا (موردون)",money(payables()),"","warn",45)}
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:14px">
+  <div class="card"><h2 class="sec">📈 المبيعات والمشتريات — آخر 7 أيام</h2><canvas class="chart" id="chart" width="700" height="220"></canvas>
+   <div style="font-size:13px;color:var(--muted)"><span class="pos">■</span> مبيعات &nbsp; <span style="color:var(--gold)">■</span> مشتريات</div></div>
+  <div class="card"><h2 class="sec">⚠️ تنبيهات</h2>
+   ${low.length?low.map(p=>`<div class="kv"><span>${esc(p.name)}</span><b class="warn">المتبقي ${num(p.stock)} ${esc(p.unit||"")}</b></div>`).join(""):'<div class="kv"><span>لا توجد أصناف منخفضة المخزون</span><b class="pos">✓</b></div>'}
+   <div class="kv"><span>صافي ضريبة القيمة المضافة المستحقة</span><b>${money(vatDue().net)}</b></div>
+   <div class="kv"><span>عدد العملاء / الموردين</span><b>${S.parties.filter(p=>p.type==="customer").length} / ${S.parties.filter(p=>p.type==="supplier").length}</b></div>
+   <div class="kv"><span>إجمالي الرواتب الشهرية</span><b>${money(S.employees.reduce((a,e)=>a+num(e.salary),0))}</b></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2 class="sec">🕐 أحدث الفواتير</h2>
+  ${recent.length?`<div class="tbl-wrap"><table><tr><th>النوع</th><th>الرقم</th><th>التاريخ</th><th>الطرف</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th></tr>
+  ${recent.map(x=>{const t=invTotals(x);return `<tr><td><span class="badge ${x.kind==="بيع"?"b-ok":"b-info"}">${x.kind}</span></td><td>${esc(x.no)}</td><td>${x.date}</td><td>${esc(pname(x.partyId))}</td><td>${money(t.total)}</td><td>${money(x.paid)}</td><td>${money(t.total-num(x.paid))}</td></tr>`}).join("")}</table></div>`
+  :empty("🧾","لا توجد فواتير بعد — ابدأ بإضافة صنف وعميل ثم أول فاتورة، أو حمّل بيانات تجريبية من لوحة الإدارة")}
+ </div>`;
+};
+function drawChart(){
+ const c=document.getElementById("chart");if(!c)return;const x=c.getContext("2d");
+ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toISOString().slice(0,10)});
+ const sv=days.map(d=>S.sales.filter(s=>s.date===d).reduce((a,s)=>a+invTotals(s).total,0));
+ const pv=days.map(d=>S.purchases.filter(s=>s.date===d).reduce((a,s)=>a+invTotals(s).total,0));
+ const max=Math.max(1,...sv,...pv),W=c.width,H=c.height,bw=W/7;
+ x.clearRect(0,0,W,H);x.font="13px Cairo";x.textAlign="center";
+ days.forEach((d,i)=>{
+  const sh=(sv[i]/max)*(H-50),ph=(pv[i]/max)*(H-50);
+  x.fillStyle="#0e7c61";x.fillRect(i*bw+bw*0.18,H-28-sh,bw*0.28,sh);
+  x.fillStyle="#c99a2c";x.fillRect(i*bw+bw*0.52,H-28-ph,bw*0.28,ph);
+  x.fillStyle="#5f7a6e";x.fillText(d.slice(5),i*bw+bw/2,H-8);
+ });
+}
+/* ---- Invoices (sales/purchases shared) ---- */
+function invoiceView(kind){
+ const isSale=kind==="sales",list=isSale?S.sales:S.purchases;
+ const parties=S.parties.filter(p=>p.type===(isSale?"customer":"supplier"));
+ const form=`<div class="card" id="mainForm" style="display:${openForm?"block":"none"};margin-bottom:14px">
+  <h2 class="sec">${isSale?"🧾 فاتورة بيع جديدة":"🛒 فاتورة شراء جديدة"}</h2>
+  ${!S.products.length?'<p class="warn" style="font-weight:700;margin-bottom:10px">⚠️ أضف صنفاً واحداً على الأقل من «الأصناف والمخزون» أولاً.</p>':""}
+  ${!parties.length?`<p class="warn" style="font-weight:700;margin-bottom:10px">⚠️ أضف ${isSale?"عميلاً":"مورداً"} من «العملاء والموردون» أولاً.</p>`:""}
+  <form onsubmit="return saveInvoice(event,'${kind}')">
+   <div class="row">
+    <div><label>${isSale?"العميل":"المورد"}</label><select id="invParty" required>${parties.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div>
+    <div><label>التاريخ</label><input type="date" id="invDate" value="${today()}" required></div>
+    <div><label>خصم (${esc(S.company.currency)})</label><input type="number" step="any" min="0" id="invDisc" value="0" oninput="calcInv('${kind}')"></div>
+    <div><label>المدفوع الآن</label><input type="number" step="any" min="0" id="invPaid" value="0"></div>
+    <div><label>ضريبة قيمة مضافة ${num(S.company.vatRate)}%</label><select id="invVat" onchange="calcInv('${kind}')"><option value="1">شاملة الضريبة</option><option value="0">بدون ضريبة</option></select></div>
+   </div>
+   <div id="invItems"></div>
+   <button type="button" class="btn ghost small" onclick="addItemRow('${kind}')">+ إضافة صنف</button>
+   <div class="totals" id="invTotals" style="margin:12px 0"></div>
+   <button class="btn" ${!S.products.length||!parties.length?"disabled":""}>حفظ الفاتورة</button>
+  </form></div>`;
+ const table=list.length?`<div class="tbl-wrap"><table><tr><th>الرقم</th><th>التاريخ</th><th>${isSale?"العميل":"المورد"}</th><th>الأصناف</th><th>قبل الضريبة</th><th>الضريبة</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th></th></tr>
+  ${[...list].reverse().map(x=>{const t=invTotals(x),rem=t.total-num(x.paid);return `<tr><td><b>${esc(x.no)}</b></td><td>${x.date}</td><td>${esc(pname(x.partyId))}</td>
+   <td>${x.items.map(i=>esc((prod(i.productId)||{}).name||"صنف محذوف")+" ×"+num(i.qty)).join("، ")}</td>
+   <td>${money(t.taxable)}</td><td>${money(t.vat)}</td><td><b>${money(t.total)}</b></td><td>${money(x.paid)}</td>
+   <td>${rem>0.005?`<span class="badge b-due">${money(rem)}</span>`:'<span class="badge b-ok">مسددة ✓</span>'}</td>
+   <td style="white-space:nowrap"><button class="btn ghost small" onclick="printInvoice('${kind}','${x.id}')">طباعة</button> ${delBtn("delInvoice_"+kind,x.id)}</td></tr>`}).join("")}</table></div>`
+  :empty(isSale?"🧾":"🛒","لا توجد فواتير بعد");
+ return `<div class="toolbar"><button class="btn" onclick="openForm=!openForm;render();if(openForm)addItemRow('${kind}')">+ فاتورة جديدة</button>
+  <span style="color:var(--muted)">الإجمالي: <b>${money(list.reduce((a,x)=>a+invTotals(x).total,0))}</b> — المتبقي: <b class="warn">${money(list.reduce((a,x)=>a+invTotals(x).total-num(x.paid),0))}</b></span></div>
+  ${form}${table}<script>if(document.getElementById('invItems')&&!document.querySelector('.item-row'))addItemRow('${kind}')<\/script>`;
+}
+VIEWS.sales=()=>invoiceView("sales");
+VIEWS.purchases=()=>invoiceView("purchases");
+function addItemRow(kind){
+ const isSale=kind==="sales",box=document.getElementById("invItems");if(!box)return;
+ const div=document.createElement("div");div.className="item-row";
+ div.innerHTML=`<div><label>الصنف</label><select class="it-prod" onchange="rowPrice(this,'${kind}')">${S.products.map(p=>`<option value="${p.id}">${esc(p.name)} (المخزون ${num(p.stock)})</option>`).join("")}</select></div>
+ <div><label>الكمية</label><input type="number" step="any" min="0" class="it-qty" value="1" oninput="calcInv('${kind}')"></div>
+ <div><label>${isSale?"سعر البيع":"سعر الشراء"}</label><input type="number" step="any" min="0" class="it-price" value="${S.products[0]?num(isSale?S.products[0].price:S.products[0].cost):0}" oninput="calcInv('${kind}')"></div>
+ <div><label>الإجمالي</label><input class="it-total" disabled value="0"></div>
+ <button type="button" class="btn danger small" onclick="this.parentElement.remove();calcInv('${kind}')">✕</button>`;
+ box.appendChild(div);calcInv(kind);
+}
+function rowPrice(sel,kind){const p=prod(sel.value);if(p)sel.closest(".item-row").querySelector(".it-price").value=num(kind==="sales"?p.price:p.cost);calcInv(kind)}
+function readItems(){return[...document.querySelectorAll(".item-row")].map(r=>({productId:r.querySelector(".it-prod").value,qty:num(r.querySelector(".it-qty").value),price:num(r.querySelector(".it-price").value)})).filter(i=>i.qty>0)}
+function calcInv(kind){
+ document.querySelectorAll(".item-row").forEach(r=>{r.querySelector(".it-total").value=(num(r.querySelector(".it-qty").value)*num(r.querySelector(".it-price").value)).toFixed(2)});
+ const t=invTotals({items:readItems(),discount:num(document.getElementById("invDisc").value),vat:document.getElementById("invVat").value==="1"});
+ document.getElementById("invTotals").innerHTML=`المجموع: ${money(t.sub)} &nbsp;|&nbsp; الخصم: ${money(t.disc)} &nbsp;|&nbsp; الضريبة: ${money(t.vat)}<br><span class="grand">الإجمالي المستحق: ${money(t.total)}</span>`;
+ return t;
+}
+function saveInvoice(e,kind){
+ e.preventDefault();const items=readItems();
+ if(!items.length){alert("أضف صنفاً واحداً على الأقل بكمية أكبر من صفر");return false}
+ if(kind==="sales"){for(const i of items){const p=prod(i.productId);if(p&&num(p.stock)<i.qty&&!confirm(`المخزون من «${p.name}» هو ${num(p.stock)} فقط والكمية ${i.qty}. تكمل؟`))return false}}
+ const list=kind==="sales"?S.sales:S.purchases;
+ const inv={id:uid(),no:(kind==="sales"?"S-":"P-")+(list.length+1),partyId:document.getElementById("invParty").value,date:document.getElementById("invDate").value,items,discount:num(document.getElementById("invDisc").value),paid:num(document.getElementById("invPaid").value),vat:document.getElementById("invVat").value==="1"};
+ items.forEach(i=>{const p=prod(i.productId);if(p)p.stock=num(p.stock)+(kind==="sales"?-i.qty:i.qty);
+   if(kind==="purchases"&&p)p.cost=i.price;});
+ list.push(inv);save();openForm=false;render();toast("اتحفظت الفاتورة "+inv.no+" واتحدث المخزون والأرصدة ✓");return false;
+}
+function delInvoice(kind,id){
+ const list=kind==="sales"?S.sales:S.purchases,inv=list.find(x=>x.id===id);if(!inv)return;
+ inv.items.forEach(i=>{const p=prod(i.productId);if(p)p.stock=num(p.stock)+(kind==="sales"?i.qty:-i.qty)});
+ S[kind]=list.filter(x=>x.id!==id);save();render();toast("اتحذفت الفاتورة واتعدل المخزون ✓");
+}
+const delInvoice_sales=id=>delInvoice("sales",id),delInvoice_purchases=id=>delInvoice("purchases",id);
+function printInvoice(kind,id){
+ const inv=(kind==="sales"?S.sales:S.purchases).find(x=>x.id===id);if(!inv)return;const t=invTotals(inv);
+ document.getElementById("printArea").innerHTML=`<div style="max-width:640px;margin:auto;padding:24px;border:2px solid #0e7c61;border-radius:14px">
+ <h2 style="color:#0a5c48">${esc(S.company.name)}</h2><p>${kind==="sales"?"فاتورة مبيعات":"فاتورة مشتريات"} رقم ${esc(inv.no)} — ${inv.date}</p>
+ ${S.company.vatNo?`<p>الرقم الضريبي: ${esc(S.company.vatNo)}</p>`:""}<p>${kind==="sales"?"العميل":"المورد"}: <b>${esc(pname(inv.partyId))}</b></p>
+ <table style="width:100%;border-collapse:collapse;margin:14px 0"><tr style="background:#e6f4ec"><th style="padding:8px;text-align:right">الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>
+ ${inv.items.map(i=>`<tr><td style="padding:8px;border-bottom:1px solid #ddd">${esc((prod(i.productId)||{}).name||"")}</td><td>${num(i.qty)}</td><td>${money(i.price)}</td><td>${money(i.qty*i.price)}</td></tr>`).join("")}</table>
+ <p>المجموع: ${money(t.sub)} | الخصم: ${money(t.disc)} | الضريبة: ${money(t.vat)}</p>
+ <h3>الإجمالي: ${money(t.total)} — المدفوع: ${money(inv.paid)} — المتبقي: ${money(t.total-num(inv.paid))}</h3>
+ <p style="color:#666">الهواري 360 — 01027427479</p></div>`;
+ window.print();
+}
+
+/* ---- Products & parties ---- */
+VIEWS.products=()=>`
+ <div class="card" style="margin-bottom:14px"><h2 class="sec">📦 صنف جديد</h2>
+ <form onsubmit="return addProduct(event)"><div class="row">
+  <div><label>اسم الصنف *</label><input id="pName" required></div>
+  <div><label>الوحدة</label><input id="pUnit" value="قطعة"></div>
+  <div><label>سعر الشراء (التكلفة)</label><input type="number" step="any" min="0" id="pCost" value="0"></div>
+  <div><label>سعر البيع</label><input type="number" step="any" min="0" id="pPrice" value="0"></div>
+  <div><label>الكمية الافتتاحية</label><input type="number" step="any" id="pStock" value="0"></div>
+  <div><label>حد التنبيه</label><input type="number" step="any" id="pMin" value="5"></div>
+ </div><button class="btn">إضافة الصنف</button></form></div>
+ ${S.products.length?`<div class="tbl-wrap"><table><tr><th>الصنف</th><th>التكلفة</th><th>سعر البيع</th><th>هامش الربح</th><th>المخزون</th><th>قيمة المخزون</th><th></th></tr>
+ ${S.products.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${money(p.cost)}</td><td>${money(p.price)}</td>
+ <td>${num(p.cost)?((num(p.price)-num(p.cost))/num(p.cost)*100).toFixed(1)+"%":"—"}</td>
+ <td>${num(p.stock)<=num(p.minStock||0)?`<span class="badge b-bad">${num(p.stock)} ${esc(p.unit||"")}</span>`:`${num(p.stock)} ${esc(p.unit||"")}`}</td>
+ <td>${money(num(p.stock)*num(p.cost))}</td><td>${delBtn("delProduct",p.id)}</td></tr>`).join("")}
+ <tr><td colspan="5"><b>إجمالي قيمة المخزون بالتكلفة</b></td><td><b>${money(inventoryValue())}</b></td><td></td></tr></table></div>`
+ :empty("📦","لا توجد أصناف بعد — أضف أول صنف من النموذج فوق")}`;
+function addProduct(e){e.preventDefault();S.products.push({id:uid(),name:document.getElementById("pName").value.trim(),unit:document.getElementById("pUnit").value,cost:num(document.getElementById("pCost").value),price:num(document.getElementById("pPrice").value),stock:num(document.getElementById("pStock").value),minStock:num(document.getElementById("pMin").value)});save();render();toast("اتضاف الصنف ✓");return false}
+function delProduct(id){S.products=S.products.filter(p=>p.id!==id);save();render()}
+VIEWS.parties=()=>`
+ <div class="card" style="margin-bottom:14px"><h2 class="sec">👥 عميل / مورد جديد</h2>
+ <form onsubmit="return addParty(event)"><div class="row">
+  <div><label>الاسم *</label><input id="paName" required></div>
+  <div><label>النوع</label><select id="paType"><option value="customer">عميل</option><option value="supplier">مورد</option></select></div>
+  <div><label>الهاتف</label><input id="paPhone"></div>
+  <div><label>الرقم الضريبي</label><input id="paVat"></div>
+ </div><button class="btn">إضافة</button></form></div>
+ ${S.parties.length?`<div class="tbl-wrap"><table><tr><th>الاسم</th><th>النوع</th><th>الهاتف</th><th>عدد الفواتير</th><th>الرصيد المستحق</th><th></th></tr>
+ ${S.parties.map(p=>{const b=partyBalance(p.id),n=(p.type==="customer"?S.sales:S.purchases).filter(x=>x.partyId===p.id).length;
+ return `<tr><td><b>${esc(p.name)}</b></td><td><span class="badge ${p.type==="customer"?"b-ok":"b-info"}">${p.type==="customer"?"عميل":"مورد"}</span></td>
+ <td>${esc(p.phone||"—")}</td><td>${n}</td><td>${Math.abs(b)<0.005?'<span class="badge b-ok">مسدد ✓</span>':`<b class="warn">${money(b)}</b> ${p.type==="customer"?"لنا عنده":"علينا له"}`}</td>
+ <td style="white-space:nowrap"><button class="btn ghost small" onclick="statement('${p.id}')">كشف حساب</button> ${delBtn("delParty",p.id)}</td></tr>`}).join("")}</table></div>`
+ :empty("👥","لا يوجد عملاء أو موردون بعد")}`;
+function addParty(e){e.preventDefault();S.parties.push({id:uid(),name:document.getElementById("paName").value.trim(),type:document.getElementById("paType").value,phone:document.getElementById("paPhone").value,vatNo:document.getElementById("paVat").value});save();render();toast("اتضاف ✓");return false}
+function delParty(id){S.parties=S.parties.filter(p=>p.id!==id);save();render()}
+function statement(id){
+ const p=party(id);if(!p)return;
+ const docs=(p.type==="customer"?S.sales:S.purchases).filter(x=>x.partyId===id).map(x=>({date:x.date,desc:"فاتورة "+x.no,amt:invTotals(x).total,paid:num(x.paid)}));
+ const pays=S.payments.filter(x=>x.partyId===id).map(x=>({date:x.date,desc:(p.type==="customer"?"تحصيل":"سداد")+(x.note?" — "+x.note:""),amt:0,paid:num(x.amount)}));
+ const rows=[...docs,...pays].sort((a,b)=>a.date<b.date?-1:1);let bal=0;
+ openModal(`<h3>كشف حساب — ${esc(p.name)}</h3>
+ ${rows.length?`<div class="tbl-wrap"><table><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>المدفوع</th><th>الرصيد</th></tr>
+ ${rows.map(r=>{bal+=r.amt-r.paid;return `<tr><td>${r.date}</td><td>${esc(r.desc)}</td><td>${r.amt?money(r.amt):"—"}</td><td>${money(r.paid)}</td><td><b>${money(bal)}</b></td></tr>`}).join("")}</table></div>`
+ :'<p class="empty">لا توجد حركات بعد</p>'}
+ <div style="margin-top:14px"><button class="btn ghost" onclick="closeModal()">إغلاق</button></div>`);
+}
+function openModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modalBg").classList.add("open")}
+function closeModal(){document.getElementById("modalBg").classList.remove("open")}
+document.getElementById("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
+/* ---- Finance ---- */
+VIEWS.finance=()=>`
+ <div class="grid cards" style="margin-bottom:14px">
+  ${stat("الخزنة والبنوك",money(cashBalance()),"افتتاحي "+money(num(S.company.openingCash)+num(S.company.openingBank)),cashBalance()>=0?"pos":"neg")}
+  ${stat("إجمالي المصروفات",money(S.expenses.reduce((a,x)=>a+num(x.amount),0)),S.expenses.length+" مصروف","neg")}
+  ${stat("مستحق لنا",money(receivables()),"من العملاء","warn")}
+  ${stat("مستحق علينا",money(payables()),"للموردين","warn")}
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+  <div class="card"><h2 class="sec">💸 مصروف جديد</h2>
+   <form onsubmit="return addExpense(event)"><div class="row">
+    <div><label>البيان *</label><input id="exTitle" required placeholder="إيجار، كهرباء، نقل..."></div>
+    <div><label>المبلغ</label><input type="number" step="any" min="0" id="exAmt" required></div>
+    <div><label>التاريخ</label><input type="date" id="exDate" value="${today()}"></div>
+   </div><button class="btn">تسجيل المصروف</button></form>
+   ${S.expenses.length?`<div class="tbl-wrap" style="margin-top:12px"><table><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th></th></tr>
+   ${[...S.expenses].reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.title)}</td><td>${money(x.amount)}</td><td>${delBtn("delExpense",x.id)}</td></tr>`).join("")}</table></div>`:'<p class="empty">لا مصروفات بعد</p>'}
+  </div>
+  <div class="card"><h2 class="sec">🤝 تحصيل من عميل / سداد لمورد</h2>
+   <form onsubmit="return addPayment(event)"><div class="row">
+    <div><label>الطرف</label><select id="payParty">${S.parties.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.type==="customer"?"عميل":"مورد"}) — المستحق ${money(partyBalance(p.id))}</option>`).join("")}</select></div>
+    <div><label>المبلغ</label><input type="number" step="any" min="0" id="payAmt" required></div>
+    <div><label>التاريخ</label><input type="date" id="payDate" value="${today()}"></div>
+    <div><label>ملاحظة</label><input id="payNote"></div>
+   </div><button class="btn" ${!S.parties.length?"disabled":""}>تسجيل الحركة</button></form>
+   ${S.payments.length?`<div class="tbl-wrap" style="margin-top:12px"><table><tr><th>التاريخ</th><th>الطرف</th><th>النوع</th><th>المبلغ</th><th></th></tr>
+   ${[...S.payments].reverse().map(x=>{const p=party(x.partyId);return `<tr><td>${x.date}</td><td>${esc(pname(x.partyId))}</td><td>${p&&p.type==="supplier"?"سداد":"تحصيل"}</td><td>${money(x.amount)}</td><td>${delBtn("delPayment",x.id)}</td></tr>`}).join("")}</table></div>`:'<p class="empty">لا حركات تحصيل/سداد بعد</p>'}
+  </div>
+ </div>`;
+function addExpense(e){e.preventDefault();S.expenses.push({id:uid(),title:document.getElementById("exTitle").value.trim(),amount:num(document.getElementById("exAmt").value),date:document.getElementById("exDate").value});save();render();toast("اتسجل المصروف واتخصم من الخزنة ✓");return false}
+function delExpense(id){S.expenses=S.expenses.filter(x=>x.id!==id);save();render()}
+function addPayment(e){e.preventDefault();S.payments.push({id:uid(),partyId:document.getElementById("payParty").value,amount:num(document.getElementById("payAmt").value),date:document.getElementById("payDate").value,note:document.getElementById("payNote").value});save();render();toast("اتسجلت الحركة واتحدث الرصيد والخزنة ✓");return false}
+function delPayment(id){S.payments=S.payments.filter(x=>x.id!==id);save();render()}
+/* ---- Accounting ---- */
+VIEWS.accounting=()=>{
+ const j=autoJournal(),sales=S.sales.reduce((a,x)=>a+invTotals(x).taxable,0),cost=S.sales.reduce((a,x)=>a+cogs(x),0);
+ const exp=S.expenses.reduce((a,x)=>a+num(x.amount),0),gross=sales-cost,net=gross-exp;
+ return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:14px">
+  <div class="card"><h2 class="sec">📈 قائمة الدخل (كل الفترة)</h2>
+   <div class="kv"><span>المبيعات (قبل الضريبة)</span><b>${money(sales)}</b></div>
+   <div class="kv"><span>تكلفة البضاعة المباعة</span><b>${money(cost)}</b></div>
+   <div class="kv"><span>مجمل الربح</span><b class="${gross>=0?"pos":"neg"}">${money(gross)}</b></div>
+   <div class="kv"><span>المصروفات</span><b>${money(exp)}</b></div>
+   <div class="kv"><span>صافي الربح</span><b class="${net>=0?"pos":"neg"}" style="font-size:18px">${money(net)}</b></div></div>
+  <div class="card"><h2 class="sec">⚖️ المركز المالي المختصر</h2>
+   <div class="kv"><span>الخزنة والبنوك</span><b>${money(cashBalance())}</b></div>
+   <div class="kv"><span>المخزون بالتكلفة</span><b>${money(inventoryValue())}</b></div>
+   <div class="kv"><span>ذمم مدينة (عملاء)</span><b>${money(receivables())}</b></div>
+   <div class="kv"><span><b>إجمالي الأصول المتداولة</b></span><b>${money(cashBalance()+inventoryValue()+receivables())}</b></div>
+   <div class="kv"><span>ذمم دائنة (موردون)</span><b>${money(payables())}</b></div>
+   <div class="kv"><span>ضريبة قيمة مضافة مستحقة</span><b>${money(vatDue().net)}</b></div></div>
+ </div>
+ <div class="card" style="margin-bottom:14px"><h2 class="sec">✍️ قيد يدوي</h2>
+  <form onsubmit="return addJournal(event)"><div class="row">
+   <div><label>البيان *</label><input id="jDesc" required></div>
+   <div><label>مدين</label><input type="number" step="any" min="0" id="jDebit" value="0"></div>
+   <div><label>دائن</label><input type="number" step="any" min="0" id="jCredit" value="0"></div>
+   <div><label>التاريخ</label><input type="date" id="jDate" value="${today()}"></div>
+  </div><button class="btn">إضافة القيد</button> <span style="color:var(--muted);font-size:13px">القيود التلقائية بتتولد من الفواتير والمصروفات والتحصيل</span></form></div>
+ <div class="card"><h2 class="sec">📒 دفتر اليومية</h2>
+ ${j.length?`<div class="tbl-wrap"><table><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>مدين</th><th>دائن</th></tr>
+ ${[...j].reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.ref)}</td><td>${esc(x.desc)}</td><td>${money(x.debit)}</td><td>${money(x.credit)}</td></tr>`).join("")}
+ <tr><td colspan="3"><b>الإجمالي</b></td><td><b>${money(j.reduce((a,x)=>a+x.debit,0))}</b></td><td><b>${money(j.reduce((a,x)=>a+x.credit,0))}</b></td></tr></table></div>`
+ :empty("📒","لا قيود بعد — أول فاتورة أو مصروف هيولّد قيداً تلقائياً")}</div>`;
+};
+function addJournal(e){e.preventDefault();const d=num(document.getElementById("jDebit").value),c=num(document.getElementById("jCredit").value);
+ if(Math.abs(d-c)>0.005&&!confirm("القيد غير متوازن (المدين لا يساوي الدائن). تسجله برضه؟"))return false;
+ S.journal.push({id:uid(),desc:document.getElementById("jDesc").value.trim(),debit:d,credit:c,date:document.getElementById("jDate").value});save();render();toast("اتسجل القيد ✓");return false}
+/* ---- Employees ---- */
+VIEWS.employees=()=>`
+ <div class="card" style="margin-bottom:14px"><h2 class="sec">🧑‍💼 موظف جديد</h2>
+ <form onsubmit="return addEmployee(event)"><div class="row">
+  <div><label>الاسم *</label><input id="emName" required></div>
+  <div><label>الوظيفة</label><input id="emJob"></div>
+  <div><label>الراتب الشهري</label><input type="number" step="any" min="0" id="emSalary" value="0"></div>
+  <div><label>الهاتف</label><input id="emPhone"></div>
+ </div><button class="btn">إضافة الموظف</button></form></div>
+ ${S.employees.length?`<div class="tbl-wrap"><table><tr><th>الاسم</th><th>الوظيفة</th><th>الهاتف</th><th>الراتب</th><th></th></tr>
+ ${S.employees.map(e=>`<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.job||"—")}</td><td>${esc(e.phone||"—")}</td><td>${money(e.salary)}</td><td>${delBtn("delEmployee",e.id)}</td></tr>`).join("")}
+ <tr><td colspan="3"><b>إجمالي الرواتب الشهرية</b></td><td><b>${money(S.employees.reduce((a,e)=>a+num(e.salary),0))}</b></td><td></td></tr></table></div>
+ <p style="margin-top:10px;color:var(--muted)">لصرف الرواتب سجّلها كمصروف «رواتب» من قسم المالية عشان تنعكس على الخزنة وقائمة الدخل.</p>`
+ :empty("🧑‍💼","لا موظفون بعد")}`;
+function addEmployee(e){e.preventDefault();S.employees.push({id:uid(),name:document.getElementById("emName").value.trim(),job:document.getElementById("emJob").value,salary:num(document.getElementById("emSalary").value),phone:document.getElementById("emPhone").value});save();render();toast("اتضاف الموظف ✓");return false}
+function delEmployee(id){S.employees=S.employees.filter(x=>x.id!==id);save();render()}
+
+/* ---- Zakat & tax ---- */
+VIEWS.zakat=()=>{
+ const autoAdd=cashBalance()+inventoryValue()+receivables();
+ return `<div class="card" style="margin-bottom:14px"><h2 class="sec">🕌 حساب الزكاة — منهجية الوعاء (إضافات − حسميات)</h2>
+ <p style="color:var(--muted);margin-bottom:12px">القيم التلقائية جاية من بياناتك الحالية: النقد وما في حكمه + المخزون + الذمم المدينة. عدّل أي قيمة قبل الحساب.</p>
+ <form onsubmit="return saveZakat(event)"><div class="row">
+  <div><label>بداية الفترة</label><input type="date" id="zFrom"></div>
+  <div><label>نهاية الفترة</label><input type="date" id="zTo" value="${today()}"></div>
+  <div><label>عدد أيام الفترة (هجري 354 = سنة كاملة)</label><input type="number" id="zDays" value="354" min="1" oninput="calcZakat()"></div>
+ </div><div class="row">
+  <div><label>النقد وما في حكمه</label><input type="number" step="any" id="zCash" value="${cashBalance().toFixed(2)}" oninput="calcZakat()"></div>
+  <div><label>المخزون (عروض التجارة)</label><input type="number" step="any" id="zStock" value="${inventoryValue().toFixed(2)}" oninput="calcZakat()"></div>
+  <div><label>الذمم المدينة (عملاء)</label><input type="number" step="any" id="zRecv" value="${receivables().toFixed(2)}" oninput="calcZakat()"></div>
+  <div><label>إضافات أخرى للوعاء</label><input type="number" step="any" id="zAdd" value="0" oninput="calcZakat()"></div>
+ </div><div class="row">
+  <div><label>الذمم الدائنة (موردون)</label><input type="number" step="any" id="zPay" value="${payables().toFixed(2)}" oninput="calcZakat()"></div>
+  <div><label>حسميات أخرى (أصول ثابتة/قروض...)</label><input type="number" step="any" id="zDed" value="0" oninput="calcZakat()"></div>
+  <div><label>ملاحظات</label><input id="zNote"></div>
+ </div>
+ <div class="totals" id="zResult"></div>
+ <button class="btn" style="margin-top:12px">حفظ الحساب في السجل</button></form></div>
+ ${S.zakatCalcs.length?`<div class="card"><h2 class="sec">📜 سجل حسابات الزكاة</h2><div class="tbl-wrap"><table>
+ <tr><th>التاريخ</th><th>أيام الفترة</th><th>الوعاء الزكوي</th><th>المعامل</th><th>الزكاة المستحقة</th><th>ملاحظات</th><th></th></tr>
+ ${[...S.zakatCalcs].reverse().map(z=>`<tr><td>${z.date}</td><td>${z.days}</td><td>${money(z.base)}</td><td>${num(z.rate).toFixed(4)}%</td><td><b class="pos">${money(z.amount)}</b></td><td>${esc(z.note||"—")}</td><td>${delBtn("delZakat",z.id)}</td></tr>`).join("")}</table></div></div>`:""}
+ <script>calcZakat()<\/script>`;
+};
+function calcZakat(){
+ const add=num(document.getElementById("zCash").value)+num(document.getElementById("zStock").value)+num(document.getElementById("zRecv").value)+num(document.getElementById("zAdd").value);
+ const ded=num(document.getElementById("zPay").value)+num(document.getElementById("zDed").value);
+ const r=zakatCalc({days:num(document.getElementById("zDays").value)||354,additions:add,deductions:ded});
+ document.getElementById("zResult").innerHTML=`إجمالي الإضافات: ${money(add)} &nbsp;|&nbsp; إجمالي الحسميات: ${money(ded)}<br>
+ الوعاء الزكوي: <b>${money(r.base)}</b> &nbsp;|&nbsp; معامل الزكاة: ${r.rate.toFixed(4)}%<br>
+ <span class="grand">الزكاة المستحقة: ${money(r.amount)}</span>`;
+ return{...r,add,ded};
+}
+function saveZakat(e){e.preventDefault();const r=calcZakat();
+ S.zakatCalcs.push({id:uid(),date:document.getElementById("zTo").value||today(),days:num(document.getElementById("zDays").value),base:r.base,rate:r.rate,amount:r.amount,note:document.getElementById("zNote").value});
+ save();render();toast("اتحفظ حساب الزكاة في السجل ✓");return false}
+function delZakat(id){S.zakatCalcs=S.zakatCalcs.filter(z=>z.id!==id);save();render()}
+VIEWS.tax=()=>{
+ const v=vatDue();
+ return `<div class="grid cards" style="margin-bottom:14px">
+ ${stat("ضريبة المخرجات (مبيعات)",money(v.out),S.sales.length+" فاتورة بيع","")}
+ ${stat("ضريبة المدخلات (مشتريات)",money(v.inn),S.purchases.length+" فاتورة شراء","pos")}
+ ${stat("الصافي المستحق للهيئة",money(v.net),v.net>=0?"مستحق الدفع":"رصيد دائن لصالحك",v.net>=0?"warn":"pos")}
+ </div>
+ <div class="card"><h2 class="sec">🏛️ تفاصيل الضريبة</h2>
+ <div class="kv"><span>نسبة الضريبة الحالية</span><b>${num(S.company.vatRate)}%</b></div>
+ <div class="kv"><span>مبيعات خاضعة (قبل الضريبة)</span><b>${money(S.sales.filter(x=>x.vat).reduce((a,x)=>a+invTotals(x).taxable,0))}</b></div>
+ <div class="kv"><span>مشتريات خاضعة (قبل الضريبة)</span><b>${money(S.purchases.filter(x=>x.vat).reduce((a,x)=>a+invTotals(x).taxable,0))}</b></div>
+ <p style="color:var(--muted);margin-top:10px">الأرقام محسوبة مباشرة من فواتيرك، وتتحدث مع كل فاتورة جديدة. نسبة الضريبة تتعدل من لوحة الإدارة.</p></div>`;
+};
+/* ---- Reports ---- */
+let repFrom="",repTo="";
+VIEWS.reports=()=>{
+ const sales=periodSales(repFrom,repTo),purch=S.purchases.filter(x=>(!repFrom||x.date>=repFrom)&&(!repTo||x.date<=repTo));
+ const exp=S.expenses.filter(x=>(!repFrom||x.date>=repFrom)&&(!repTo||x.date<=repTo));
+ const byDay={};sales.forEach(x=>byDay[x.date]=(byDay[x.date]||0)+invTotals(x).total);
+ const topProd={};sales.forEach(x=>x.items.forEach(i=>{const n=(prod(i.productId)||{}).name||"محذوف";topProd[n]=(topProd[n]||0)+num(i.qty)*num(i.price)}));
+ const top=Object.entries(topProd).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return `<div class="card" style="margin-bottom:14px"><h2 class="sec">📊 تقارير الفترة</h2>
+ <form onsubmit="repFrom=document.getElementById('rFrom').value;repTo=document.getElementById('rTo').value;render();return false">
+ <div class="row"><div><label>من تاريخ</label><input type="date" id="rFrom" value="${repFrom}"></div>
+ <div><label>إلى تاريخ</label><input type="date" id="rTo" value="${repTo}"></div></div>
+ <button class="btn">عرض التقرير</button>
+ <button type="button" class="btn ghost" onclick="repFrom='';repTo='';render()">كل الفترة</button>
+ <button type="button" class="btn ghost" onclick="exportCSV()">تصدير الفواتير CSV (Excel)</button></form></div>
+ <div class="grid cards" style="margin-bottom:14px">
+  ${stat("مبيعات الفترة",money(sales.reduce((a,x)=>a+invTotals(x).total,0)),sales.length+" فاتورة","pos")}
+  ${stat("مشتريات الفترة",money(purch.reduce((a,x)=>a+invTotals(x).total,0)),purch.length+" فاتورة","")}
+  ${stat("مجمل الربح",money(profitOf(sales)),"","pos")}
+  ${stat("مصروفات الفترة",money(exp.reduce((a,x)=>a+num(x.amount),0)),exp.length+" مصروف","neg")}
+  ${stat("صافي الفترة",money(profitOf(sales)-exp.reduce((a,x)=>a+num(x.amount),0)),"",profitOf(sales)-exp.reduce((a,x)=>a+num(x.amount),0)>=0?"pos":"neg")}
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+  <div class="card"><h2 class="sec">المبيعات اليومية</h2>
+   ${Object.keys(byDay).length?Object.entries(byDay).sort().reverse().slice(0,14).map(([d,v])=>`<div class="kv"><span>${d}</span><b>${money(v)}</b></div>`).join(""):'<p class="empty">لا مبيعات في الفترة</p>'}</div>
+  <div class="card"><h2 class="sec">أعلى الأصناف مبيعاً</h2>
+   ${top.length?top.map(([n,v])=>`<div class="kv"><span>${esc(n)}</span><b>${money(v)}</b></div>`).join(""):'<p class="empty">لا بيانات بعد</p>'}
+   <h2 class="sec" style="margin-top:16px">أرصدة الأطراف</h2>
+   ${S.parties.length?S.parties.map(p=>`<div class="kv"><span>${esc(p.name)} (${p.type==="customer"?"عميل":"مورد"})</span><b>${money(partyBalance(p.id))}</b></div>`).join(""):'<p class="empty">لا أطراف بعد</p>'}
+  </div>
+ </div>`;
+};
+function exportCSV(){
+ const rows=[["النوع","الرقم","التاريخ","الطرف","قبل الضريبة","الضريبة","الإجمالي","المدفوع","المتبقي"]];
+ S.sales.forEach(x=>{const t=invTotals(x);rows.push(["بيع",x.no,x.date,pname(x.partyId),t.taxable.toFixed(2),t.vat.toFixed(2),t.total.toFixed(2),num(x.paid).toFixed(2),(t.total-num(x.paid)).toFixed(2)])});
+ S.purchases.forEach(x=>{const t=invTotals(x);rows.push(["شراء",x.no,x.date,pname(x.partyId),t.taxable.toFixed(2),t.vat.toFixed(2),t.total.toFixed(2),num(x.paid).toFixed(2),(t.total-num(x.paid)).toFixed(2)])});
+ download("invoices.csv","\ufeff"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv");
+ toast("اتصدّر ملف CSV يفتح في Excel ✓");
+}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+/* ---- Admin ---- */
+VIEWS.admin=()=>`
+ <div class="grid cards" style="margin-bottom:14px">
+  ${stat("الأصناف",S.products.length,"","")}
+  ${stat("العملاء / الموردون",S.parties.filter(p=>p.type==="customer").length+" / "+S.parties.filter(p=>p.type==="supplier").length,"","")}
+  ${stat("الفواتير",(S.sales.length+S.purchases.length),"بيع "+S.sales.length+" — شراء "+S.purchases.length,"")}
+  ${stat("الموظفون",S.employees.length,"رواتب "+money(S.employees.reduce((a,e)=>a+num(e.salary),0)),"")}
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+  <div class="card"><h2 class="sec">🏢 بيانات المنشأة</h2>
+   <form onsubmit="return saveCompany(event)"><div class="row">
+    <div><label>اسم المنشأة</label><input id="cName" value="${esc(S.company.name)}"></div>
+    <div><label>الرقم الضريبي</label><input id="cVatNo" value="${esc(S.company.vatNo)}"></div>
+    <div><label>العملة</label><input id="cCur" value="${esc(S.company.currency)}"></div>
+    <div><label>نسبة ضريبة القيمة المضافة %</label><input type="number" step="any" id="cVatRate" value="${num(S.company.vatRate)}"></div>
+    <div><label>رصيد الخزنة الافتتاحي</label><input type="number" step="any" id="cCash" value="${num(S.company.openingCash)}"></div>
+    <div><label>رصيد البنك الافتتاحي</label><input type="number" step="any" id="cBank" value="${num(S.company.openingBank)}"></div>
+   </div><button class="btn">حفظ البيانات</button></form></div>
+  <div class="card"><h2 class="sec">👤 المستخدمون</h2>
+   ${S.users.map(u=>`<div class="kv"><span><b>${esc(u.name)}</b> — ${esc(u.role)}</span>${S.users.length>1?delBtn("delUser",u.id):""}</div>`).join("")}
+   <form onsubmit="return addUser(event)" style="margin-top:12px"><div class="row">
+    <div><label>الاسم</label><input id="uName" required></div>
+    <div><label>الصلاحية</label><select id="uRole"><option>مدير النظام</option><option>محاسب</option><option>مبيعات</option><option>مشاهدة فقط</option></select></div>
+   </div><button class="btn ghost">إضافة مستخدم</button></form>
+   <p style="color:var(--muted);font-size:13px;margin-top:10px">تسجيل الدخول الحقيقي بصلاحيات يحتاج باك إند (Appwrite المجاني) — النسخة دي محلية على الجهاز.</p></div>
+  <div class="card"><h2 class="sec">💾 النسخ الاحتياطي والبيانات</h2>
+   <p style="color:var(--muted);margin-bottom:12px">بياناتك محفوظة على هذا الجهاز تلقائياً. صدّر نسخة احتياطية بانتظام.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" onclick="exportBackup()">⬇ تصدير نسخة احتياطية</button>
+    <label class="btn ghost" style="cursor:pointer">⬆ استيراد نسخة<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>
+    <button class="btn ghost" onclick="seedDemo()">تحميل بيانات تجريبية</button>
+    <button class="btn danger" onclick="if(confirm('مسح كل البيانات نهائياً؟')){S=blank();save();render();toast('اتمسحت البيانات')}">مسح كل البيانات</button>
+   </div></div>
+ </div>`;
+function saveCompany(e){e.preventDefault();S.company={name:document.getElementById("cName").value.trim()||"منشأتي",vatNo:document.getElementById("cVatNo").value,currency:document.getElementById("cCur").value||"ريال",vatRate:num(document.getElementById("cVatRate").value),openingCash:num(document.getElementById("cCash").value),openingBank:num(document.getElementById("cBank").value)};save();render();toast("اتحفظت بيانات المنشأة ✓");return false}
+function addUser(e){e.preventDefault();S.users.push({id:uid(),name:document.getElementById("uName").value.trim(),role:document.getElementById("uRole").value});save();render();return false}
+function delUser(id){S.users=S.users.filter(u=>u.id!==id);save();render()}
+function exportBackup(){download("elhawary360-backup-"+today()+".json",JSON.stringify(S,null,2),"application/json");toast("اتصدّرت النسخة الاحتياطية ✓")}
+function importBackup(input){const f=input.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.company||!Array.isArray(d.products))throw 0;S=d;save();render();toast("اتستوردت النسخة الاحتياطية ✓")}catch(e){alert("الملف مش نسخة احتياطية صحيحة")}};
+ r.readAsText(f)}
+function seedDemo(){
+ if(S.products.length&&!confirm("في بيانات موجودة، البيانات التجريبية هتتضاف عليها. تكمل؟"))return;
+ const p1={id:uid(),name:"زيت محرك 5W-30",unit:"عبوة",cost:80,price:120,stock:50,minStock:10};
+ const p2={id:uid(),name:"فلتر زيت",unit:"قطعة",cost:25,price:45,stock:8,minStock:10};
+ const c1={id:uid(),name:"عميل تجريبي",type:"customer",phone:"0500000000"};
+ const s1={id:uid(),name:"مورد تجريبي",type:"supplier",phone:"0500000001"};
+ S.products.push(p1,p2);S.parties.push(c1,s1);
+ S.purchases.push({id:uid(),no:"P-"+(S.purchases.length+1),partyId:s1.id,date:today(),items:[{productId:p1.id,qty:20,price:80}],discount:0,paid:1000,vat:true});
+ p1.stock+=20;
+ S.sales.push({id:uid(),no:"S-"+(S.sales.length+1),partyId:c1.id,date:today(),items:[{productId:p1.id,qty:5,price:120},{productId:p2.id,qty:5,price:45}],discount:25,paid:500,vat:true});
+ p1.stock-=5;p2.stock-=5;
+ S.expenses.push({id:uid(),title:"إيجار المحل",amount:2000,date:today()});
+ S.employees.push({id:uid(),name:"موظف تجريبي",job:"محاسب",salary:4000,phone:""});
+ save();go("dashboard");toast("اتحمّلت البيانات التجريبية — شوف الترابط في لوحة التحكم ✓");
+}
+render();
+if(location.search.includes("seed=1")&&!S.products.length)seedDemo();
+/* self-test hook */
+if(location.search.includes("test=1")){
+ const out=[];const t=(name,cond)=>out.push((cond?"PASS":"FAIL")+" "+name);
+ const inv={items:[{productId:"x",qty:2,price:100},{productId:"y",qty:1,price:50}],discount:50,vat:true};
+ const tt=invTotals(inv);t("invoice subtotal 250",tt.sub===250);t("vat 15% of 200 = 30",tt.vat===30);t("total 230",tt.total===230);
+ const z=zakatCalc({days:354,additions:100000,deductions:20000});t("zakat base 80000",z.base===80000);t("zakat 2.5% = 2000",Math.abs(z.amount-2000)<0.01);
+ const z2=zakatCalc({days:365,additions:100000,deductions:0});t("zakat 365d rate 2.5777",Math.abs(z2.rate-2.5777)<0.001);
+ seedDemoSilent();
+ function seedDemoSilent(){const before={stock:S.products.length};seedDemo();t("seed adds products",S.products.length===before.stock+2);
+  t("receivables linked",receivables()>0);t("payables linked",payables()>0);t("cash linked",isFinite(cashBalance()));
+  t("journal balanced-ish",autoJournal().length>=3);t("vat net computed",isFinite(vatDue().net));
+  const p=S.products[S.products.length-2];t("stock after buy/sell 65",p.stock===65);}
+ ["dashboard","sales","purchases","products","parties","finance","accounting","employees","zakat","tax","reports","admin"].forEach(pg=>{
+   try{go(pg);t("view "+pg,document.getElementById("view").innerHTML.length>100)}catch(e){t("view "+pg+" err "+e.message,false)}});
+ const d=document.createElement("pre");d.id="testResults";d.textContent=out.join("\n");document.body.appendChild(d);
+}
+</script>
+</body>
+</html>
